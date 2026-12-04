@@ -29,10 +29,10 @@ async function fetchStudents(searchQuery = "") {
     renderTable(students);
 }
 
-function renderTable(rows) {
+function renderTable(rows = students) {
     if (!studentTableBody) return;
-
-    if (!rows.length) {
+    const list = Array.isArray(rows) ? rows : students;
+    if (!list.length) {
         studentTableBody.innerHTML = `
             <tr>
                 <td colspan="5">No student records found.</td>
@@ -41,7 +41,7 @@ function renderTable(rows) {
         return;
     }
 
-    studentTableBody.innerHTML = rows
+studentTableBody.innerHTML = list
         .map(
             (student) => `
             <tr data-id="${escapeHtml(student.id)}">
