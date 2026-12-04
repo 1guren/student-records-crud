@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Records Manager</h1>
+
+        <section class="form-section">
+            <h2>Add Student</h2>
+
+            <form id="studentForm">
+                <input type="text" id="name" placeholder="Student Name" required>
+
+                <input type="text" id="course" placeholder="Course" required>
+
+                <input type="number" id="year_level"
+                    placeholder="Year Level" min="1" max="6" required>
+
+                <button type="submit">Add Student</button>
+            </form>
+        </section>
+
+        <section class="records-section">
+            <h2>Student Records</h2>
+
+            <input type="text" id="search"
+                placeholder="Search students...">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Year Level</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+                    <!-- Student records will appear here -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/create.js"></script>
+    <script src="js/read.js"></script>
+    <script src="js/update.js"></script>
+    <script src="js/delete.js"></script>
+
+</body>
+</html>
